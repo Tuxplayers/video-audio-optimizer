@@ -1,0 +1,20 @@
+[Desktop Entry]
+Type=Service
+ServiceTypes=KonqPopupMenu/Plugin
+MimeType=video/mp4;video/x-matroska;video/webm;video/avi;video/quicktime;audio/mpeg;audio/flac;audio/ogg;audio/wav;audio/mp4;
+Actions=open_in_optimizer;extract_audio;calc_hash_sha256;
+
+[Desktop Action open_in_optimizer]
+Name=🎬 TUXPLAYER Optimizer öffnen
+Icon=video-x-generic
+Exec=python3 /home/heiko/scripts/tools/video/video_audio_optimizer.py %F
+
+[Desktop Action extract_audio]
+Name=🎵 TUXPLAYER Audio → MP3 320k
+Icon=audio-x-generic
+Exec=bash -c 'for f in %F; do ffmpeg -y -i "$f" -vn -acodec libmp3lame -b:a 320k "${f%.*}_audio.mp3" && notify-send "TUXPLAYER" "Audio: ${f%.*}_audio.mp3"; done'
+
+[Desktop Action calc_hash_sha256]
+Name=🔐 TUXPLAYER SHA-256 Hash
+Icon=security-high
+Exec=bash -c 'HASH=$(sha256sum %f | cut -d" " -f1); echo "$HASH" | xclip -sel clip; notify-send "SHA-256" "$(basename %f)\n$HASH\n(Zwischenablage)" --icon=security-high; echo "$HASH  %f" > "%f.sha256.txt"'
